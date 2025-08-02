@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Arfin Rahman Nirjona - Professional Graphic Designer & Digital Marketer Portfolio" />
+  <meta name="author" content="Arfin Rahman Nirjona" />
+  <title>Arfin Rahman Nirjona</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary-color: #1b263b;
+      --secondary-color: #415a77;
+      --accent-color: #00b8d9;
+      --text-color: #e0e0e0;
+      --bg-color: #121926;
+      --card-bg: #243447;
+      --hover-bg: #00a3c4;
+      --shadow-color: rgba(0, 184, 217, 0.5);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 0 1rem 3rem 1rem;
+    }
+
+    header {
+      background: var(--primary-color);
+      position: sticky;
+      top: 0;
+      z-index: 10000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      box-shadow: 0 4px 10px var(--shadow-color);
+    }
+
+    header h1 {
+      color: var(--accent-color);
+      font-weight: 700;
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: var(--text-color);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: var(--accent-color);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      color: var(--accent-color);
+    }
+
+    nav a:hover::after,
+    nav a:focus::after {
+      width: 100%;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 2rem;
+      color: var(--accent-color);
+      cursor: pointer;
+    }
+
+    /* Profile photo */
+    .profile-photo {
+      display: block;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      margin: 1.5rem auto;
+      box-shadow: 0 6px 20px var(--shadow-color);
+      object-fit: cover;
+    }
+
+    /* Sections */
+    section {
+      background-color: var(--card-bg);
+      max-width: 900px;
+      margin: 3rem auto;
+      padding: 2rem 2rem 3rem 2rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px var(--shadow-color);
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    section h2 {
+      color: var(--accent-color);
+      font-weight: 700;
+      font-size: 2.4rem;
+      margin-bottom: 1.2rem;
+      text-align: center;
+    }
+
+    section p {
+      max-width: 700px;
+      margin: 0 auto 1.5rem auto;
+      font-weight: 400;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    /* Services List */
+    ul.services-list {
+      max-width: 600px;
+      margin: 1rem auto 0 auto;
+      list-style: none;
+      padding-left: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    ul.services-list li {
+      background: var(--primary-color);
+      color: var(--text-color);
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      text-align: center;
+      box-shadow: 0 6px 15px var(--shadow-color);
+      transition: background-color 0.3s ease;
+    }
+
+    ul.services-list li:hover {
+      background-color: var(--hover-bg);
+      cursor: default;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px var(--shadow-color);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      cursor: pointer;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px var(--shadow-color);
+    }
+
+    /* Contact Section */
+    .contact-info p,
+    .contact-info a {
+      font-size: 1.1rem;
+      color: var(--text-color);
+      text-align: center;
+      margin: 0.4rem 0;
+      transition: color 0.3s ease;
+      display: block;
+    }
+
+    .contact-info a:hover {
+      color: var(--accent-color);
+      text-decoration: underline;
+    }
+
+    /* Scroll to Top Button */
+    button.top-button {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: var(--accent-color);
+      color: #121926;
+      border: none;
+      border-radius: 50%;
+      padding: 12px 16px;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px var(--shadow-color);
+      display: none;
+      transition: background-color 0.3s ease;
+      z-index: 9999;
+    }
+
+    button.top-button:hover {
+      background-color: var(--hover-bg);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header {
+        padding: 1rem;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        right: 20px;
+        background-color: var(--secondary-color);
+        flex-direction: column;
+        width: 180px;
+        border-radius: 10px;
+        box-shadow: 0 6px 20px var(--shadow-color);
+        padding: 1rem;
+        z-index: 10001;
+      }
+
+      nav.show {
+        display: flex;
+      }
+
+      nav a {
+        margin: 0.8rem 0;
+        font-size: 1.2rem;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Profile Photo -->
+  <img class="profile-photo" src="https://github.com/arfin1416/Arfin-Portfolio/blob/main/self%20intro.png?raw=true" alt="Arfin Rahman Nirjona" />
+
+  <header>
+    <h1>Arfin Rahman Nirjona</h1>
+    <div class="menu-toggle" id="menuToggle">&#9776;</div>
+    <nav id="navMenu">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#banner">Banner</a>
+      <a href="#visiting">Visiting Card</a>
+      <a href="#logo">Logo</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+      I am a professional <strong>Graphic Designer</strong> with over one year of experience creating impactful designs for digital and print media. My expertise includes banner design, logo creation, and visiting card design.
+    </p>
+    <p>
+      In addition to design, I also work professionally in <strong>Digital Marketing</strong>, helping brands enhance their online presence through social media management and content strategy.
+    </p>
+  </section>
+
+  <section id="services">
+    <h2>Services</h2>
+    <ul class="services-list">
+      <li>Banner Design</li>
+      <li>Logo Design</li>
+      <li>Visiting Card Design</li>
+      <li>Digital Marketing Strategy</li>
+      <li>Social Media Management</li>
+    </ul>
+  </section>
+
+  <section id="banner">
+    <h2>Banner Designs</h2>
+    <div class="gallery">
+      <img loading="lazy" src="https://github.com/arfin1416/A.R-Nirjona/blob/main/Dark%20Gray%20Simple%20Product%20Catalog%20Instagram%20Post.png?raw=true" alt="Banner 1" />
+      <img loading="lazy" src="https://github.com/arfin1416/A.R-Nirjona/blob/main/501218305_1033841138857735_6554678662204562242_n%20(1).jpg?raw=true" alt="Banner 2" />
+      <img loading="lazy" src="https://github.com/arfin1416/A.R-Nirjona/blob/main/501578357_1031021572473025_6898991324785832174_n.jpg?raw=true" alt="Banner 3" />
+      <img loading="lazy" src="https://github.com/arfin1416/A.R-Nirjona/blob/main/504910220_1035799835328532_401736551772320375_n.jpg?raw=true" alt="Banner 4" />
+      <img loading="lazy" src="https://github.com/arfin1416/A.R-Nirjona/blob/main/504968921_1036493541925828_4985732143706365250_n.jpg?raw=true" alt="Banner 5" />
+      <img loading="lazy" src="https://github.com/arfin1416/A.R-Nirjona/blob/main/505423764_1037446511830531_6905111654038516964_n.jpg?raw=true" alt="Banner 6" />
+      <img loading="lazy" src="https://github.com/arfin1416/A.R-Nirjona/blob/main/505637568_1038185698423279_5800154114684449580_n.jpg?raw=true" alt="Banner 7" />
+      <img loading="lazy" src="https://github.com/arfin1416/A.R-Nirjona/blob/main/505779609_1038185731756609_3069754049610594787_n.jpg?raw=true" alt="Banner 8" />
+      <img loading="lazy" src="https://github.com/arfin1416/A.R-Nirjona/blob/main/518370607_1066715652236950_1574140420428361701_n.jpg?raw=true" alt="Banner 9" />
+      <img loading="lazy" src="https://github.com/arfin1416/A.R-Nirjona/blob/main/519607162_1066488172259698_1767432667807031258_n.jpg?raw=true" alt="Banner 10" />
+      <img loading="lazy" src="https://github.com/arfin1416/A.R-Nirjona/blob/main/Dark%20Brown%20Minimalist%20Boho%20Aesthetic%20Style%20Restock%20Rattan%20Bag%20Instagram%20Post.png?raw=true" alt="Banner 11" />
+      <img loading="lazy" src="https://github.com/arfin1416/A.R-Nirjona/blob/main/Dark%20Gray%20Simple%20Product%20Catalog%20Instagram%20Post.png?raw=true" alt="Banner 12" />
+    </div>
+  </section>
+
+  <section id="visiting">
+    <h2>Visiting Card Designs</h2>
+    <div class="gallery">
+      <img loading="lazy" src="https://github.com/arfin1416/A.R-Nirjona/blob/main/500453080_122166332282572421_1758112412300383338_n.jpg?raw=true" alt="Visiting Card 1" />
+      <img loading="lazy" src="https://github.com/arfin1416/A.R-Nirjona/blob/main/509441327_122166402392572421_5315134845118935244_n.jpg?raw=true" alt="Visiting Card 2" />
+      <img loading="lazy" src="https://github.com/arfin1416/A.R-Nirjona/blob/main/509441787_122166402446572421_1601153095239075942_n.jpg?raw=true" alt="Visiting Card 3" />
+      <img loading="lazy" src="https://github.com/arfin1416/A.R-Nirjona/blob/main/509444613_122166332306572421_8737774435040828098_n.jpg?raw=true" alt="Visiting Card 4" />
+    </div>
+  </section>
+
+  <section id="logo">
+    <h2>Logo Designs</h2>
+    <div class="gallery">
+      <img loading="lazy" src="https://github.com/arfin1416/A.R-Nirjona/blob/main/59938503-06a2-4f64-afec-ffe0760ea2c1.png?raw=true" alt="Logo 1" />
+      <img loading="lazy" src="https://github.com/arfin1416/A.R-Nirjona/blob/main/511276412_122167257956572421_9157560612022887145_n.jpg?raw=true" alt="Logo 2" />
+      <img loading="lazy" src="https://github.com/arfin1416/A.R-Nirjona/blob/main/511570554_122167257848572421_1859254425232110349_n.jpg?raw=true" alt="Logo 3" />
+      <img loading="lazy" src="https://github.com/arfin1416/A.R-Nirjona/blob/main/509440048_122166332240572421_6137165903450603955_n.jpg?raw=true" alt="Logo 4" />
+      <img loading="lazy" src="https://github.com/arfin1416/A.R-Nirjona/blob/main/508598814_122166343106572421_3496264930710069778_n.jpg?raw=true" alt="Logo 5" />
+    </div>
+  </section>
+
+  <section id="contact" class="contact-info">
+    <h2>Contact Me</h2>
+    <p>Email: <a href="mailto:arnir1416@gmail.com">arnir1416@gmail.com</a></p>
+    <p>Location: Rangpur, Bangladesh</p>
+    <p>Facebook: <a href="https://facebook.com/brandhypeorg" target="_blank" rel="noopener noreferrer">brandhypeorg</a></p>
+  </section>
+
+  <button class="top-button" id="topBtn" title="Go to top">↑</button>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    menuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('show');
+    });
+
+    // Scroll to top button show/hide
+    const topBtn = document.getElementById('topBtn');
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 200) {
+        topBtn.style.display = 'block';
+      } else {
+        topBtn.style.display = 'none';
+      }
+    });
+    topBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Fade-in sections on scroll
+    const sections = document.querySelectorAll('section');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+    sections.forEach(section => observer.observe(section));
+  </script>
+</body>
+
+</html>
